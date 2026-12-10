@@ -2,9 +2,11 @@
 <html lang="cs">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fika Barber</title>
+  <meta name="theme-color" content="#22251F">
+  <link rel="icon" href="favicon.ico">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6M0YTYN8HV"></script>
@@ -15,596 +17,158 @@
     gtag('config', 'G-6M0YTYN8HV');
   </script>
 
-  <style>
-    :root {
-      /* Dark olive */
-      /*--accent-color: #556b2f; */
-      --accent-color: #648B67;
-      /* Secondary brownish accent */
-      /* --accent-border: #8b5e3c; */
-      --accent-border: #648B67;
-    }
-
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #1e1e1e;
-      color: #f2f2f2;
-      /*      background-image: url('https://www.transparenttextures.com/patterns/wood-pattern.png'); */
-      background-repeat: repeat;
-      background-size: cover;
-    }
-
-    header {
-      background-color: rgba(0, 0, 0, 0.85);
-      padding: 1.5rem 1rem;
-      text-align: center;
-      border-bottom: 2px solid var(--accent-border);
-    }
-
-    #logo {
-      max-width: 120px;
-      height: auto;
-      margin-bottom: 1rem;
-    }
-
-    header h1 {
-      font-size: 2.5rem;
-      margin: 0;
-      letter-spacing: 2px;
-    }
-
-    nav {
-      margin-top: 1rem;
-    }
-
-    nav a {
-      color: var(--accent-color);
-      text-decoration: none;
-      margin: 0 1rem;
-      font-weight: bold;
-    }
-
-    nav a:hover {
-      text-decoration: underline;
-    }
-
-    .lang-switch {
-      margin-top: 0.5rem;
-      font-size: 0.9rem;
-    }
-
-    .lang-switch button {
-      background: none;
-      border: none;
-      color: #aaa;
-      cursor: pointer;
-      margin: 0 0.3rem;
-      font-weight: bold;
-    }
-
-    .lang-switch button:hover {
-      color: var(--accent-color);
-    }
-
-    main {
-      padding: 2rem 1rem;
-      max-width: 900px;
-      margin: auto;
-      background-color: rgba(30, 30, 30, 0.9);
-      border-radius: 10px;
-    }
-
-    section {
-      margin-bottom: 2.5rem;
-    }
-
-    h2 {
-      color: var(--accent-color);
-      margin-bottom: 0.5rem;
-    }
-
-    ul {
-      padding-left: 1.2rem;
-    }
-
-    .owner-photo {
-      width: 180px;
-      height: 180px;
-      background-color: white;
-      border: 3px solid var(--accent-border);
-      border-radius: 100px;
-      margin: 1rem 0;
-      background-image: url('logo-bw.png');
-      background-size: cover;
-      background-position: center;
-    }
-
-    .price-list {
-      margin-top: 1rem;
-    }
-
-.price-item {
-  display: grid;
-  grid-template-columns: 5fr 1fr 1fr 1fr 1fr;
-  border-bottom: 1px solid #555;
-  padding: 0.5rem 0;
-  align-items: center;
-  row-gap: 0.5rem; /* add some space for the description */
-}
-    .price-item> :last-child {
-      justify-self: end;
-    }
-
-    /* NEW STYLE for the voucher link to match the accent color (#648B67) */
-    .voucher-link {
-      color: var(--accent-color);
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 0.9em;
-      white-space: nowrap;
-      /* Prevent wrapping the text */
-    }
-
-    .voucher-link:hover {
-      text-decoration: underline;
-    }
-
-    a.button,
-    a.buttonright {
-      display: inline-block;
-      margin-top: 1rem;
-      margin-bottom: 1rem;
-      padding: 0.8rem 1.5rem;
-      /*      background-color: var(--accent-color); */
-      background-color: #630609;
-      /*      color: #1e1e1e; */
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-      border-radius: 5px;
-    }
-
-    a.buttonright {
-      display: block;
-      margin-left: auto;
-      margin-right: 0;
-    }
-
-    .map-container {
-      margin-top: 1rem;
-    }
-
-    .container {
-      text-align: right;
-      max-width: 900px;
-      margin: auto;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-
-    .gallery-grid img {
-      width: 100%;
-      border-radius: 8px;
-      border: 3px solid var(--accent-border);
-      object-fit: cover;
-      transition: transform 0.3s ease;
-    }
-
-    .gallery-grid img:hover {
-      transform: scale(1.03);
-    }
-
-    iframe {
-      width: 100%;
-      height: 300px;
-      border: none;
-      border-radius: 10px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 1rem;
-      font-size: 0.9rem;
-      color: #aaa;
-      background-color: rgba(0, 0, 0, 0.7);
-      border-top: 1px solid #555;
-    }
-
-    @media (max-width: 600px) {
-      nav a {
-        display: block;
-        margin: 0.5rem 0;
-      }
-
-      .price-item {
-        flex-direction: column;
-        align-items: flex-start;
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Lightbox */
-    .lightbox {
-      display: none;
-      position: fixed;
-      z-index: 9999;
-      padding-top: 60px;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      overflow: auto;
-      background-color: rgba(0, 0, 0, 0.9);
-      justify-content: center;
-      align-items: center;
-    }
-
-    .lightbox-content {
-      margin: auto;
-      display: block;
-      max-width: 90%;
-      max-height: 80vh;
-      border: 4px solid var(--accent-color);
-      border-radius: 10px;
-    }
-
-    .close {
-      position: absolute;
-      top: 20px;
-      right: 35px;
-      color: #fff;
-      font-size: 40px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .close:hover {
-      color: var(--accent-color);
-    }
-
-    .prev,
-    .next {
-      cursor: pointer;
-      position: absolute;
-      top: 50%;
-      width: auto;
-      padding: 16px;
-      margin-top: -22px;
-      color: #fff;
-      font-weight: bold;
-      font-size: 40px;
-      transition: 0.3s;
-      user-select: none;
-    }
-
-    .next {
-      right: 20px;
-    }
-
-    .prev {
-      left: 20px;
-    }
-
-    .prev:hover,
-    .next:hover {
-      color: var(--accent-color);
-    }
-
-.description {
-  display: none; /* initially hidden */
-  grid-column: 1 / -1; /* span all columns */
-  margin-top: 0.5rem;
-  font-size: 0.9rem;
-  color: #aaa;
-}
-    .dropdown {
-      cursor: pointer;
-      color: var(--accent-color);
-      color: white;
-      margin-left: 8px;
-    }
-
-    .dropdown:hover {
-      color: #fff;
-    }
-  </style>
-
-  <script>
-    function switchLang(lang) {
-      const cs = document.querySelectorAll('.cs');
-      const en = document.querySelectorAll('.en');
-      cs.forEach(el => el.style.display = lang === 'cs' ? 'block' : 'none');
-      en.forEach(el => el.style.display = lang === 'en' ? 'block' : 'none');
-    }
-    window.onload = () => switchLang('cs');
-  </script>
-
-  <script>
-    // seznam cest k obrázkům
-    const images = [
-      "photos/IMG_7050.jpeg",
-      "photos/IMG_7040.jpeg",
-      "photos/IMG_6879.jpeg",
-      "photos/IMG_7055.jpeg",
-      "photos/IMG_7060.jpeg",
-      "photos/IMG_7062.jpeg"
-    ];
-
-    let currentIndex = 0;
-
-    function openLightbox(index) {
-      currentIndex = index;
-      document.getElementById("lightbox").style.display = "flex";
-      showImage(currentIndex);
-    }
-
-    function closeLightbox() {
-      document.getElementById("lightbox").style.display = "none";
-    }
-
-    function changeSlide(step) {
-      currentIndex = (currentIndex + step + images.length) % images.length;
-      showImage(currentIndex);
-    }
-
-    function showImage(index) {
-      document.getElementById("lightbox-img").src = images[index];
-      /*      document.getElementById("counter").innerText = (index + 1) + " / " + images.length; */
-    }
-
-    // Dynamically populate descriptions
-    document.addEventListener("DOMContentLoaded", () => {
-      const descriptions = [
-        "Precizní střih, relaxační masážní mytí, úprava obočí a nežádoucích chloupků v uších. Zakončeno profesionálním stylingem a jemným parfémem. Za 30 minut maximální styl a sebevědomí.",
-        "Precizní střih doplněný relaxačním masážním mytím vlasů, úpravou a holením vousů s horkým a studeným zábalem ručníkem, úpravou obočí a chloupků v uších. Vše zakončeno profesionálním stylingem a jemným parfémem. Za 45 minut maximální styl a sebevědomí.",
-        "Úprava a holení vousů s horkým a studeným zábalem ručníkem, doplněná úpravou obočí a chloupků v uších. Zakončeno jemným parfémem pro perfektní dojem a osobní péči.",
-        "Střih strojkem, doplněný relaxačním masážním mytím vlasů a jemným stylingem. Za 30 minut svěží, upravený a sebevědomý vzhled.",
-        "Precizní úprava konečků polodlouhých vlasů s relaxačním masážním mytím a profesionálním stylingem. Za 30 minut svěží a upravený účes, který vydrží celý den.",
-        "Precizní úprava konečků dlouhých vlasů s relaxačním masážním mytím a profesionálním stylingem. Za 45 minut svěží a upravený účes, který vydrží celý den.",
-        "Precizní střih a masážní mytí vlasů, doplněné úpravou a holením vousů s horkým zábalem, peelingovou maskou na obličej a vytrháním chloupků z nosu a uší voskem. Celé zakončeno profesionálním stylingem a jemným parfémem pro pocit svěžesti, čistoty a maximálního komfortu.",
-        "Precizní holení vousů nebo vlasů doplněné horkým a studeným zábalem, ošetřením pokožky a jemným parfémem, které zanechávají svěží, upravený a komfortní pocit.",
-        "Precizní střih pro děti s jemným mytím vlasů a lehkým stylingem, prováděný hravým a přátelským přístupem, který zajistí, že se dítě cítí pohodlně a bezpečně. Perfektní pro upravený účes bez stresu a s úsměvem na tváři.",
-        "Střih pro nejmenší děti prováděný hravým a přátelským přístupem, který zajistí pohodlí a bezpečí. Perfektní pro upravený účes bez stresu a s úsměvem.",
-        "Profesionální barvení vousů důrazem na rovnoměrný odstín a přirozený vzhled, který podtrhne osobní styl a sebevědomí.",
-        "Profesionální barvení vlasů s důrazem na rovnoměrný odstín a přirozený vzhled, který podtrhne osobní styl a sebevědomí. Cena od 700 Kč, konečná cena závisí na požadavku klienta.",
-        "Profesionální vytrhávání chloupků voskem z nosu a uší pro čistý, upravený a komfortní vzhled, prováděné profesionálně a s maximální péčí o pokožku."
-      ];
-
-
-      descriptions.forEach((desc, index) => {
-        const descriptionElement = document.getElementById(`description-${index}`);
-        if (descriptionElement) {
-          descriptionElement.textContent = desc;
-        }
-      });
-    });
-
-    function toggleDescription(index) {
-      const description = document.getElementById(`description-${index}`);
-      if (description.style.display === "none" || description.style.display === "") {
-        description.style.display = "block";
-      } else {
-        description.style.display = "none";
-      }
-    }
-  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="preload" as="image" href="assets/video/hero-9x16.jpg" media="(max-width: 767px)">
+  <link rel="preload" as="image" href="assets/video/hero-16x9.jpg" media="(min-width: 768px)">
+  <link rel="stylesheet" href="assets/css/site.css">
 </head>
 
 <body>
+  <a class="skip" href="#obsah">Přeskočit na obsah</a>
 
-  <header>
-    <!--    <img id="logo" src="logo-bw.png" alt="Fika Barber Logo" /> -->
-
-    <div class="container">
-      <a class="button" href="https://fika-barber.snippet.myfox.cz/">📅 Rezervace / Book Now</a>
-    </div>
-    <h1>Fika Barber</h1>
-    <nav>
-      <a href="#about">O nás / About</a>
-      <a href="#services">Služby / Services</a>
-      <a href="#contact">Kontakt / Contact</a>
-      <a href="#gallery">Galerie / Gallery</a>
-    </nav>
-    <div class="lang-switch">
-      <button onclick="switchLang('cs')" aria-label="Zobrazit web česky">🇨🇿 Česky</button>
-      <button onclick="switchLang('en')" aria-label="Switch to English">🇬🇧 English</button>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="./" aria-label="Fika Barber – úvod">
+        <img src="assets/img/logo-white.webp" width="60" height="60" alt="Logo Fika Barber">
+        <span>Fika Barber</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav" aria-label="Hlavní navigace">
+        <a href="#cenik">Ceník</a>
+        <a href="#kontakt">Kontakt</a>
+        <a class="btn btn-primary" href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener">Rezervovat termín</a>
+      </nav>
     </div>
   </header>
 
-  <main>
+  <main id="obsah">
 
-    <section id="about">
-      <h2 class="cs">O nás</h2>
-      <h2 class="en">About Us</h2>
-      <div class="owner-photo"></div>
-      <p class="cs">
-        Fika Barber je víc než jen barber shop – je to klidné místo, kde se staráme o váš vzhled i pohodu.
-        Majitelka a hlavní barberka má více než 18 let zkušeností v oboru. Díky svému empatickému přístupu
-        vytváří přátelské prostředí, kde se každý cítí vítaný.
-      </p>
-      <p class="en">
-        Fika Barber is more than just a barbershop – it's a calm space where we care about your look and your comfort.
-        The owner and lead barber is a woman with over 18 years of experience. Her empathetic approach and attention to
-        detail create a warm, welcoming atmosphere for every client.
-      </p>
-    </section>
-
-    <section id="services">
-      <h2 class="cs">Ceník</h2>
-      <h2 class="en">Price List</h2>
-      <div class="price-list">
-        <div class="price-item">
-          <span class="cs">Střih vlasů</span>
-          <span class="en">Haircut</span>
-          <span>30 minut</span>
-          <span>700 Kč</span>
-          <span class="dropdown" onclick="toggleDescription(0)">v</span>
-          <div class="description" id="description-0"></div>
-          <a href="https://buy.stripe.com/dRm8wJghpcXw9VB9CfdQQ08" class="voucher-link" target="_blank">
-            <span class="cs">Koupit voucher</span>
-            <span class="en">Buy voucher</span>
-          </a>
-        </div>
-        <div class="price-item">
-          <span class="cs">Střih vlasů + úprava vousů</span>
-          <span class="en">Haircut + beard trim</span>
-          <span>60 minut</span>
-          <span>1150 Kč</span>
-          <span class="dropdown" onclick="toggleDescription(1)">v</span>
-          <div class="description" id="description-1"></div>
-          <a href="https://buy.stripe.com/28EeV7e9h3mWaZF4hVdQQ07" class="voucher-link" target="_blank">
-            <span class="cs">Koupit voucher</span>
-            <span class="en">Buy voucher</span>
-          </a>
-        </div>
-        <div class="price-item">
-          <span class="cs">Úprava vousů</span>
-          <span class="en">Beard trim</span>
-          <span>30 minut</span>
-          <span>550 Kč</span>
-          <span class="dropdown" onclick="toggleDescription(2)">v</span>
-          <div class="description" id="description-2"></div>
-          <a href="https://buy.stripe.com/9B6eV79T15v41p5cOrdQQ04" class="voucher-link" target="_blank">
-            <span class="cs">Koupit voucher</span>
-            <span class="en">Buy voucher</span>
-          </a>
-        </div>
-        <div class="price-item"><span class="cs">Střih vlasů strojkem</span><span class="en">Buzz cut</span><span>30
-            minut</span><span>450 Kč</span>
-            <span class="dropdown" onclick="toggleDescription(3)">v</span>
-            <div class="description" id="description-3"></div>
-            <span class="cs"></span>
-          <span class="en"></span>
-        </div>
-        <div class="price-item"><span class="cs">Střih polodlouhých vlasů</span><span class="en">Medium lenght
-            haircut</span><span>30 minut</span><span>750 Kč</span>
-            <span class="dropdown" onclick="toggleDescription(4)">v</span>
-            <div class="description" id="description-4"></div>
-            <a href="https://buy.stripe.com/6oU00d1mv7Dc7NtdSvdQQ06" class="voucher-link" target="_blank">
-            <span class="cs">Koupit voucher</span>
-            <span class="en">Buy voucher</span>
-          </a>
-        </div>
-        <div class="price-item"><span class="cs">Střih dlouhých vlasů</span><span class="en">Long haircut</span><span>45
-            minut</span><span>800 Kč</span>
-            <span class="dropdown" onclick="toggleDescription(5)">v</span>
-            <div class="description" id="description-5"></div>
-            <a href="https://buy.stripe.com/8x214he9hg9I7Nt29NdQQ05" class="voucher-link" target="_blank">
-            <span class="cs">Koupit voucher</span>
-            <span class="en">Buy voucher</span>
-          </a>
-        </div>
-        <div class="price-item"><span class="cs">Kompletní balíček<br />(střih vlasů, úprava vousů, maska na obličej,
-            odstranění chloupků z uší a nosu voskem)</span><span class="en">Full package<br />(haircut, beard trim, face
-            mask, ear and nose hair removal with wax)</span><span>90
-            minut</span><span>1650 Kč</span>
-            <span class="dropdown" onclick="toggleDescription(6)">v</span>
-            <div class="description" id="description-6"></div>
-            <a href="https://buy.stripe.com/eVqdR3c195v4ffV3dRdQQ03" class="voucher-link" target="_blank">
-            <span class="cs">Koupit voucher</span>
-            <span class="en">Buy voucher</span>
-          </a>
-        </div>
-        <div class="price-item"><span class="cs">Holení vousů/holení vlasů</span><span class="en">Beard shaving/head
-            shaving</span><span>30 minut</span><span>550 Kč</span>
-            <span class="dropdown" onclick="toggleDescription(7)">v</span>
-            <div class="description" id="description-7"></div>
-            <span class="cs"></span>
-          <span class="en"></span>
-        </div>
-        <div class="price-item"><span class="cs">Dětský střih 6-9 let</span><span class="en">Kids haircut 6-9 years
-            old</span><span>30 minut</span><span>550 Kč</span>
-            <span class="dropdown" onclick="toggleDescription(8)">v</span>
-            <div class="description" id="description-8"></div>
-            <span class="cs"></span>
-          <span class="en"></span>
-        </div>
-        <div class="price-item"><span class="cs">Dětský střih 1-5 let</span><span class="en">Kids haircut 1-5 years
-            old</span><span>30 minut</span><span>450 Kč</span>
-            <span class="dropdown" onclick="toggleDescription(9)">v</span>
-            <div class="description" id="description-9"></div>
-            <span class="cs"></span>
-          <span class="en"></span>
-        </div>
-        <div class="price-item"><span class="cs">Barvení vousů</span><span class="en">Beard coloring</span><span>15
-            minut</span><span>400 Kč</span>
-            <span class="dropdown" onclick="toggleDescription(10)">v</span>
-            <div class="description" id="description-10"></div>
-            <span class="cs"></span>
-          <span class="en"></span>
-        </div>
-        <div class="price-item"><span class="cs">Barvení vlasů<br />(cena od, dle spotřeby materiálu)</span><span
-            class="en">Hair coloring<br />(price from, depending on material consumption)</span><span>30
-            minut</span><span>700+ Kč</span>
-            <span class="dropdown" onclick="toggleDescription(11)">v</span>
-            <div class="description" id="description-11"></div>
-            <span class="cs"></span>
-          <span class="en"></span>
-        </div>
-        <div class="price-item"><span class="cs">Vosk</span><span class="en">Wax</span><span>10 minut</span><span>100
-            Kč</span>
-            <span class="dropdown" onclick="toggleDescription(12)">v</span>
-            <div class="description" id="description-12"></div>
-            <span class="cs"></span>
-          <span class="en"></span>
+    <!-- HERO S VIDEEM -->
+    <section class="hero" aria-label="Úvod">
+      <picture class="hero-media">
+        <source media="(max-width: 767px)" srcset="assets/video/hero-9x16.jpg">
+        <img src="assets/video/hero-16x9.jpg" alt="Terka stříhá klienta v barber shopu Fika" fetchpriority="high">
+      </picture>
+      <video class="hero-video" data-hero-video autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"
+        data-src-desktop="assets/video/hero-16x9.mp4" data-poster-desktop="assets/video/hero-16x9.jpg"
+        data-src-mobile="assets/video/hero-9x16.mp4" data-poster-mobile="assets/video/hero-9x16.jpg"></video>
+      <div class="hero-panel">
+        <p class="loc">Na Folimance 7 · Praha 2 – Vinohrady</p>
+        <h1>Čas na fiku.</h1>
+        <p>Fika je chvíle zastavit se a najít si čas pro sebe.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary btn-ring" href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener">Rezervovat termín</a>
+          <a class="btn btn-secondary btn-ring" href="#cenik">Ceník</a>
         </div>
       </div>
     </section>
 
-    <section id="gallery">
-      <h2 class="cs">Galerie</h2>
-      <h2 class="en">Gallery</h2>
-      <div class="gallery-grid">
-        <img src="photos/IMG_7050.jpeg" alt="Gallery Photo 1" loading="lazy" onclick="openLightbox(0)">
-        <img src="photos/IMG_7040.jpeg" alt="Gallery Photo 2" loading="lazy" onclick="openLightbox(1)">
-        <img src="photos/IMG_6879.jpeg" alt="Gallery Photo 3" loading="lazy" onclick="openLightbox(2)">
-        <img src="photos/IMG_7055.jpeg" alt="Gallery Photo 4" loading="lazy" onclick="openLightbox(3)">
-        <img src="photos/IMG_7060.jpeg" alt="Gallery Photo 5" loading="lazy" onclick="openLightbox(4)">
-        <img src="photos/IMG_7062.jpeg" alt="Gallery Photo 6" loading="lazy" onclick="openLightbox(5)">
+    <!-- CENÍK -->
+    <section class="section" id="cenik">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Ceník</p>
+          <h2>Služby a ceny</h2>
+        </div>
+          <table class="price-table">
+            <thead>
+              <tr><th scope="col">Služba</th><th scope="col" class="num">Cena</th><th scope="col" class="dur">Délka</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><details><summary>Střih vlasů</summary><p>Precizní střih, relaxační masážní mytí, úprava obočí a nežádoucích chloupků v uších. Zakončeno profesionálním stylingem a jemným parfémem.</p></details><span class="dur-inline">30 min</span></td><td class="num">700 Kč</td><td class="dur">30 min</td></tr>
+              <tr><td><details><summary>Střih vlasů + úprava vousů</summary><p>Precizní střih doplněný relaxačním masážním mytím vlasů, úpravou a holením vousů s horkým a studeným zábalem ručníkem, úpravou obočí a chloupků v uších. Vše zakončeno profesionálním stylingem a jemným parfémem.</p></details><span class="dur-inline">60 min</span></td><td class="num">1 150 Kč</td><td class="dur">60 min</td></tr>
+              <tr><td><details><summary>Úprava vousů</summary><p>Úprava a holení vousů s horkým a studeným zábalem ručníkem, doplněná úpravou obočí a chloupků v uších. Zakončeno jemným parfémem.</p></details><span class="dur-inline">30 min</span></td><td class="num">550 Kč</td><td class="dur">30 min</td></tr>
+              <tr><td><details><summary>Kompletní balíček</summary><p>Precizní střih a masážní mytí vlasů, úprava a holení vousů s horkým zábalem, peelingová maska na obličej a vosk na chloupky v nose a uších. Zakončeno profesionálním stylingem a jemným parfémem.</p></details><span class="dur-inline">90 min</span></td><td class="num">1 650 Kč</td><td class="dur">90 min</td></tr>
+              <tr><td><details><summary>Střih strojkem</summary><p>Střih strojkem, doplněný relaxačním masážním mytím vlasů a jemným stylingem.</p></details><span class="dur-inline">30 min</span></td><td class="num">450 Kč</td><td class="dur">30 min</td></tr>
+              <tr><td><details><summary>Střih polodlouhých vlasů</summary><p>Precizní úprava konečků polodlouhých vlasů s relaxačním masážním mytím a profesionálním stylingem.</p></details><span class="dur-inline">30 min</span></td><td class="num">750 Kč</td><td class="dur">30 min</td></tr>
+              <tr><td><details><summary>Střih dlouhých vlasů</summary><p>Precizní úprava konečků dlouhých vlasů s relaxačním masážním mytím a profesionálním stylingem.</p></details><span class="dur-inline">45 min</span></td><td class="num">800 Kč</td><td class="dur">45 min</td></tr>
+              <tr><td><details><summary>Holení vousů / hlavy</summary><p>Precizní holení vousů nebo hlavy doplněné horkým a studeným zábalem, ošetřením pokožky a jemným parfémem.</p></details><span class="dur-inline">30 min</span></td><td class="num">550 Kč</td><td class="dur">30 min</td></tr>
+              <tr><td><details><summary>Dětský střih 6–9 let</summary><p>Střih pro děti s jemným mytím vlasů a lehkým stylingem, s hravým a přátelským přístupem, aby se dítě cítilo pohodlně a bezpečně.</p></details><span class="dur-inline">30 min</span></td><td class="num">550 Kč</td><td class="dur">30 min</td></tr>
+              <tr><td><details><summary>Dětský střih 1–5 let</summary><p>Střih pro nejmenší děti s hravým a přátelským přístupem, v klidu a bez stresu.</p></details><span class="dur-inline">30 min</span></td><td class="num">450 Kč</td><td class="dur">30 min</td></tr>
+              <tr><td><details><summary>Barvení vousů</summary><p>Barvení vousů s důrazem na rovnoměrný odstín a přirozený vzhled.</p></details><span class="dur-inline">15 min</span></td><td class="num">400 Kč</td><td class="dur">15 min</td></tr>
+              <tr><td><details><summary>Barvení vlasů</summary><p>Barvení vlasů s důrazem na rovnoměrný odstín a přirozený vzhled. Konečná cena podle délky vlasů a barvy.</p></details><span class="dur-inline">individuálně</span></td><td class="num">od 700 Kč</td><td class="dur">individuálně</td></tr>
+              <tr><td><details><summary>Vosk (nos, uši)</summary><p>Odstranění chloupků z nosu a uší voskem, s péčí o pokožku.</p></details><span class="dur-inline">10 min</span></td><td class="num">100 Kč</td><td class="dur">10 min</td></tr>
+            </tbody>
+          </table>
+          <p class="price-note">Barvení vlasů od 700 Kč, podle délky vlasů a barvy. Ceník platný k 8. 12. 2026.</p>
+          <div class="btn-row after-cards">
+            <a class="btn btn-primary" href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener">Rezervovat termín</a>
+          </div>
+          <p class="price-note">Dárkový voucher: <a class="link" href="https://buy.stripe.com/dRm8wJghpcXw9VB9CfdQQ08" rel="noopener">Střih vlasů</a> · <a class="link" href="https://buy.stripe.com/28EeV7e9h3mWaZF4hVdQQ07" rel="noopener">Střih vlasů + úprava vousů</a> · <a class="link" href="https://buy.stripe.com/eVqdR3c195v4ffV3dRdQQ03" rel="noopener">Kompletní balíček</a></p>
       </div>
     </section>
 
-    <!-- Lightbox -->
-    <div id="lightbox" class="lightbox" onclick="if(event.target.id==='lightbox'){closeLightbox()}">
-      <span class="close" onclick="closeLightbox()">&times;</span>
-      <!--      <div id="counter" class="counter"></div> -->
-      <img class="lightbox-content" id="lightbox-img">
-      <a class="prev" onclick="changeSlide(-1)" aria-label="Previous">&#10094;</a>
-      <a class="next" onclick="changeSlide(1)" aria-label="Next">&#10095;</a>
-    </div>
+    <!-- KONTAKT -->
+    <section class="section section-paper" id="kontakt">
+      <div class="wrap contact">
+        <div>
+          <p class="eyebrow">Kontakt</p>
+          <h2>Kde Fika je</h2>
+          <address>
+            Fika Barber<br>
+            Na Folimance 2119/7<br>
+            120 00 Praha 2 – Vinohrady
+          </address>
+          <dl>
+            <dt>Telefon</dt><dd><a href="tel:+420737862982">+420 737 862 982</a></dd>
+            <dt>E-mail</dt><dd><a href="mailto:fika.barbershop@gmail.com">fika.barbershop@gmail.com</a></dd>
+            <dt>Instagram</dt><dd><a href="https://www.instagram.com/fika_barber/" target="_blank" rel="noopener">@fika_barber</a></dd>
+          </dl>
+          <p class="note"><b>Pouze na objednávku</b> – volné termíny najdete v rezervaci.</p>
+          <a class="btn btn-primary" href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener">Rezervovat termín</a>
+        </div>
+        <div class="map">
+          <iframe title="Mapa – Fika Barber, Na Folimance 2119/7, Praha 2"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2560.370224672576!2d14.4334023!3d50.0673078!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470b9498469940ef%3A0xd6dcf15ae24a063a!2sNa%20Folimance%207%2C%20120%2000%20Praha%202-Vinohrady!5e0!3m2!1scs!2scz!4v1715590000000"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
 
-    <section id="contact">
-      <h2 class="cs">Kontakt</h2>
-      <h2 class="en">Contact</h2>
-      <p><strong>📍 <span class="cs">Adresa:</span><span class="en">Address:</span></strong> Na Folimance 7, Praha 2,
-        12000</p>
-      <p><strong>📞 Telefon:</strong> +420 737 862 982</p>
-      <p><strong>📧 Email:</strong> <a href="mailto:fika.barbershop@gmail.com"
-          style="color:#d1a86f;">fika.barbershop@gmail.com</a></p>
-      <p><strong>🌐 Web:</strong> <a href="http://www.fika-barber.cz" style="color:#d1a86f;">www.fika-barber.cz</a></p>
-      <p><strong>📷 Instagram:</strong> <a href="https://www.instagram.com/fika_barber/"
-          style="color:#d1a86f;">fika_barber</a></p>
-
-      <div class="map-container">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2560.370224672576!2d14.4334023!3d50.0673078!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470b9498469940ef%3A0xd6dcf15ae24a063a!2sNa%20Folimance%207%2C%20120%2000%20Praha%202-Vinohrady!5e0!3m2!1scs!2scz!4v1715590000000"
-          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
+    <!-- ZÁVĚREČNÁ VÝZVA -->
+    <section class="section final">
+      <div class="wrap">
+        <h2>Fika čeká.</h2>
+        <a class="btn btn-primary btn-ring" href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener">Rezervovat termín</a>
       </div>
     </section>
   </main>
 
-  <footer>
-    &copy; 2025 Fika Barber — Praha, Česká republika
+  <!-- PATIČKA -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <img src="assets/img/logo-white.webp" width="88" height="88" loading="lazy" alt="Logo Fika Barber">
+      <div>
+        <p><b>Fika Barber</b> – barber shop</p>
+        <p>Na Folimance 2119/7, 120 00 Praha 2</p>
+        <p><a href="tel:+420737862982">+420 737 862 982</a> · <a href="mailto:fika.barbershop@gmail.com">fika.barbershop@gmail.com</a></p>
+        <p><a href="https://www.instagram.com/fika_barber/" target="_blank" rel="noopener">Instagram @fika_barber</a></p>
+      </div>
+      <ul>
+        <li><a href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener">Rezervovat termín</a></li>
+        <li><a href="#cenik">Ceník</a></li>
+        <li><a href="https://maps.google.com/?cid=13980598580351986683" target="_blank" rel="noopener">Recenze na Googlu</a></li>
+      </ul>
+      <div class="legal">
+        <span>© 2026 Fika Barber</span>
+        <span>IČO 74777556</span>
+      </div>
+    </div>
   </footer>
 
+  <!-- STICKY LIŠTA REZERVACE -->
+  <div class="sticky-cta" aria-hidden="true">
+    <div class="inner">
+      <a class="btn btn-primary btn-ring" tabindex="-1" href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener">Rezervovat termín</a>
+      <a class="btn btn-secondary btn-ring" tabindex="-1" href="#cenik">Ceník</a>
+    </div>
+  </div>
+
+  <script src="assets/js/site.js" defer></script>
 </body>
 
 </html>
-```
