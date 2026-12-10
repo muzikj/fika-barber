@@ -1,12 +1,23 @@
 ﻿<!DOCTYPE html>
-<html lang="cs">
+<!-- AKCE −50 %: přepínač data-promo="on" / "off" – vypne pruh Akce bez zásahu do layoutu -->
+<html lang="cs" data-promo="on">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fika Barber</title>
+  <title>Fika Barber – barber shop Praha 2, Vinohrady (Folimanka)</title>
+  <meta name="description" content="Klidný barber shop na Folimance v Praze 2 – Vinohradech. Střih vlasů, úprava vousů a kompletní péče, vždy s konzultací a kávou. 18+ let praxe, hodnocení 5,0 na Googlu. Rezervace online.">
+  <link rel="canonical" href="https://fika-barber.cz/">
   <meta name="theme-color" content="#22251F">
   <link rel="icon" href="favicon.ico">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:site_name" content="Fika Barber">
+  <meta property="og:title" content="Fika Barber – barber shop Praha 2, Vinohrady">
+  <meta property="og:description" content="Čas na fiku. Klidný barber shop na Folimance, Praha 2 – Vinohrady.">
+  <meta property="og:url" content="https://fika-barber.cz/">
+  <meta property="og:image" content="https://fika-barber.cz/assets/img/og.jpg">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6M0YTYN8HV"></script>
@@ -23,6 +34,38 @@
   <link rel="preload" as="image" href="assets/video/hero-9x16.jpg" media="(max-width: 767px)">
   <link rel="preload" as="image" href="assets/video/hero-16x9.jpg" media="(min-width: 768px)">
   <link rel="stylesheet" href="assets/css/site.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "@id": "https://fika-barber.cz/#business",
+    "name": "Fika Barber",
+    "description": "Barber shop v Praze 2 – Vinohradech. Provoz pouze na objednávku.",
+    "url": "https://fika-barber.cz/",
+    "telephone": "+420737862982",
+    "email": "fika.barbershop@gmail.com",
+    "image": "https://fika-barber.cz/assets/img/og.jpg",
+    "logo": "https://fika-barber.cz/assets/img/logo-white.png",
+    "priceRange": "450–1650 Kč",
+    "currenciesAccepted": "CZK",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Na Folimance 2119/7",
+      "addressLocality": "Praha 2",
+      "postalCode": "120 00",
+      "addressRegion": "Praha",
+      "addressCountry": "CZ"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 50.0673078, "longitude": 14.4334023 },
+    "hasMap": "https://maps.google.com/?cid=13980598580351986683",
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "bestRating": "5", "reviewCount": "90" },
+    "sameAs": [
+      "https://maps.google.com/?cid=13980598580351986683",
+      "https://www.instagram.com/fika_barber/"
+    ]
+  }
+  </script>
 </head>
 
 <body>
@@ -38,9 +81,12 @@
         <span></span><span></span><span></span>
       </button>
       <nav class="nav" id="nav" aria-label="Hlavní navigace">
+        <a href="#sluzby">Služby</a>
         <a href="#cenik">Ceník</a>
+        <a href="#proc-fika">Proč Fika</a>
+        <a href="#vouchery">Vouchery</a>
         <a href="#kontakt">Kontakt</a>
-        <a class="btn btn-primary" href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener">Rezervovat termín</a>
+        <a class="btn btn-primary" href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener" data-track="booking" data-track-location="header">Rezervovat termín</a>
       </nav>
     </div>
   </header>
@@ -61,19 +107,65 @@
         <h1>Čas na fiku.</h1>
         <p>Fika je chvíle zastavit se a najít si čas pro sebe.</p>
         <div class="btn-row">
-          <a class="btn btn-primary btn-ring" href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener">Rezervovat termín</a>
+          <a class="btn btn-primary btn-ring" href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener" data-track="booking" data-track-location="hero">Rezervovat termín</a>
           <a class="btn btn-secondary btn-ring" href="#cenik">Ceník</a>
         </div>
       </div>
     </section>
 
-    <!-- CENÍK -->
-    <section class="section" id="cenik">
+    <!-- 1 PRUH DŮKAZŮ -->
+    <section class="proof" aria-label="Proč nám věřit">
+      <ul class="wrap">
+        <li><a href="https://maps.google.com/?cid=13980598580351986683" target="_blank" rel="noopener"><b>5,0 <span class="star" aria-hidden="true">★</span></b> <span>· 90 recenzí na Googlu</span></a></li>
+        <li><b>18+</b> let praxe</li>
+        <li><b>Vždy</b> s konzultací</li>
+        <li><b>Na Folimance 7</b> Praha 2</li>
+      </ul>
+    </section>
+
+    <!-- 2 AKCE (vypnout: data-promo="off" na <html>) -->
+    <section class="promo" aria-label="Akce">
+      <div class="wrap">
+        <span class="tag">Akce</span>
+        <h2>−50 % na první návštěvu</h2>
+        <p>Pro nové zákazníky na první střih vlasů nebo úpravu vousů. Platí do odvolání.</p>
+        <a class="btn btn-primary" href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener" data-track="booking" data-track-location="promo">Rezervovat termín</a>
+      </div>
+    </section>
+
+    <!-- 3 TŘI HLAVNÍ SLUŽBY + KOMPLETNÍ CENÍK -->
+    <section class="section" id="sluzby">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Ceník</p>
-          <h2>Služby a ceny</h2>
+          <p class="eyebrow">Služby</p>
+          <h2>Co si vybrat</h2>
         </div>
+        <div class="cards">
+          <article class="card service-card">
+            <p class="meta">30 min</p>
+            <h3>Střih vlasů</h3>
+            <p class="price">700 Kč</p>
+            <p class="desc">Střih, masážní mytí, úprava obočí a chloupků v uších, styling a parfém.</p>
+            <a class="btn btn-primary" href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener" data-track="booking" data-track-location="service-card" data-service="Střih vlasů">Vybrat termín</a>
+          </article>
+          <article class="card service-card">
+            <p class="meta">60 min</p>
+            <h3>Střih vlasů + úprava vousů</h3>
+            <p class="price">1 150 Kč</p>
+            <p class="desc">K tomu úprava a holení vousů s horkým a studeným zábalem ručníkem.</p>
+            <a class="btn btn-primary" href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener" data-track="booking" data-track-location="service-card" data-service="Střih vlasů + úprava vousů">Vybrat termín</a>
+          </article>
+          <article class="card service-card">
+            <p class="meta">30 min</p>
+            <h3>Úprava vousů</h3>
+            <p class="price">550 Kč</p>
+            <p class="desc">Úprava a holení vousů s horkým a studeným zábalem, úprava obočí a chloupků v uších, parfém.</p>
+            <a class="btn btn-primary" href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener" data-track="booking" data-track-location="service-card" data-service="Úprava vousů">Vybrat termín</a>
+          </article>
+        </div>
+
+        <div class="pricelist" id="cenik">
+          <h3>Kompletní ceník</h3>
           <table class="price-table">
             <thead>
               <tr><th scope="col">Služba</th><th scope="col" class="num">Cena</th><th scope="col" class="dur">Délka</th></tr>
@@ -96,13 +188,121 @@
           </table>
           <p class="price-note">Barvení vlasů od 700 Kč, podle délky vlasů a barvy. Ceník platný k 8. 12. 2026.</p>
           <div class="btn-row after-cards">
-            <a class="btn btn-primary" href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener">Rezervovat termín</a>
+            <a class="btn btn-primary" href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener" data-track="booking" data-track-location="pricelist">Rezervovat termín</a>
+            <a class="btn btn-secondary" href="#vouchery">Darovat voucher</a>
           </div>
-          <p class="price-note">Dárkový voucher: <a class="link" href="https://buy.stripe.com/dRm8wJghpcXw9VB9CfdQQ08" rel="noopener">Střih vlasů</a> · <a class="link" href="https://buy.stripe.com/28EeV7e9h3mWaZF4hVdQQ07" rel="noopener">Střih vlasů + úprava vousů</a> · <a class="link" href="https://buy.stripe.com/eVqdR3c195v4ffV3dRdQQ03" rel="noopener">Kompletní balíček</a></p>
+        </div>
       </div>
     </section>
 
-    <!-- KONTAKT -->
+    <!-- 4 PROČ FIKA -->
+    <section class="section section-paper" id="proc-fika">
+      <div class="wrap why">
+        <!-- TODO: nahradit fotkou Terky, až ji dodají (zatím záběr z videa) -->
+        <img src="assets/img/proc-fika.webp" width="720" height="900" loading="lazy" decoding="async" alt="Terka při práci v barber shopu Fika">
+        <div>
+          <p class="eyebrow">Proč Fika</p>
+          <blockquote>
+            <p>Proč právě tento název? Protože skoro každý klient, který si sedá do křesla, říká věty jako „konečně chvíli klid“ nebo „konečně jsem se zastavil“ – a to je přesně ono. Fika znamená ve zkratce pauzu na kávu a chvíli pro sebe kdykoliv během dne.</p>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 POPRVÉ U BARBERA -->
+    <section class="section steps" id="poprve">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Poprvé u barbera?</p>
+          <h2>Tohle čeká</h2>
+        </div>
+        <div class="intro-step">
+          <p><b>Každá návštěva začíná kávou (kdo chce) a konzultací.</b> Pak podle služby:</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <p class="meta">30 min</p>
+            <h3>Vlasy</h3>
+            <ul>
+              <li>střih</li>
+              <li>masážní mytí</li>
+              <li>úprava obočí a chloupků v uších</li>
+              <li>styling a parfém</li>
+            </ul>
+          </article>
+          <article class="card">
+            <p class="meta">60 min</p>
+            <h3>Vlasy a vousy</h3>
+            <p class="plus">vše z „Vlasy“ a navíc:</p>
+            <ul>
+              <li>úprava a holení vousů</li>
+              <li>horký a studený zábal ručníkem</li>
+            </ul>
+          </article>
+          <article class="card">
+            <p class="meta">90 min</p>
+            <h3>Komplet</h3>
+            <p class="plus">vše z „Vlasy a vousy“ a navíc:</p>
+            <ul>
+              <li>peelingová maska na obličej</li>
+              <li>vosk na nos a uši</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 RECENZE -->
+    <section class="section section-paper" id="recenze">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Recenze</p>
+          <h2>Co říkají klienti</h2>
+        </div>
+        <div class="cards">
+          <figure class="card review">
+            <h3>Nevím, co mi sedí</h3>
+            <p class="stars" aria-label="5 z 5 hvězd">★★★★★</p>
+            <blockquote><p>„Chodím sem pravidelně. Vždycky ví, co mi sedne, poradí a člověk se navíc cítí příjemně po celou dobu. Za mě velká spokojenost.“</p></blockquote>
+            <figcaption><cite>Honza S.</cite></figcaption>
+          </figure>
+          <figure class="card review">
+            <h3>Nechci u stříhání povídat</h3>
+            <p class="stars" aria-label="5 z 5 hvězd">★★★★★</p>
+            <blockquote><p>„K Tereze si chodím nechat stříhat vlasy i vousy už roky a vždycky odcházím spokojen. Kromě toho umí u stříhání i mluvit i mlčet, podle toho, jakou na mně vypozoruje náladu :)“</p></blockquote>
+            <figcaption><cite>Václav P.</cite></figcaption>
+          </figure>
+          <figure class="card review">
+            <h3>Vystřídal jsem už hodně barberů</h3>
+            <p class="stars" aria-label="5 z 5 hvězd">★★★★★</p>
+            <blockquote><p>„Vyzkoušel jsem v Praze několik barberů, známé, méně známé, drahé, levné… Nakonec jsem se usadil u Terky, ke které chodím pravidelně. Hodinka tam uteče jako voda, servis prvotřídní a výsledky nadstandardní. Kromě super pokecu odcházím vždy s fresh a skvělým sestřihem včetně stylingu, díky kterému se cítím sám sebou.“</p></blockquote>
+            <figcaption><cite>Matěj P.</cite></figcaption>
+          </figure>
+        </div>
+        <p class="after-cards"><a class="link" href="https://maps.google.com/?cid=13980598580351986683" target="_blank" rel="noopener">Všechny recenze na Googlu (5,0 ★ · 90 recenzí)</a></p>
+      </div>
+    </section>
+
+    <!-- 7 DARUJTE FIKU -->
+    <section class="section" id="vouchery">
+      <div class="wrap">
+        <div class="gift">
+          <img src="assets/img/voucher.webp" width="600" height="600" loading="lazy" decoding="async" alt="Šálek kávy v barber shopu Fika">
+          <div>
+            <p class="eyebrow">Dárkový voucher</p>
+            <h2>Darujte fiku</h2>
+            <p>Dárkový voucher na chvíli pro sebe. Platnost 6 měsíců, uplatňuje se při rezervaci termínu.</p>
+            <ul class="chips">
+              <li><a href="https://buy.stripe.com/dRm8wJghpcXw9VB9CfdQQ08" rel="noopener" data-track="voucher" data-voucher="Střih vlasů" data-value="700">Střih · 700 Kč</a></li>
+              <li><a href="https://buy.stripe.com/28EeV7e9h3mWaZF4hVdQQ07" rel="noopener" data-track="voucher" data-voucher="Střih vlasů + úprava vousů" data-value="1150">Střih a vousy · 1 150 Kč</a></li>
+              <li><a href="https://buy.stripe.com/eVqdR3c195v4ffV3dRdQQ03" rel="noopener" data-track="voucher" data-voucher="Kompletní balíček" data-value="1650">Komplet · 1 650 Kč</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 KONTAKT -->
     <section class="section section-paper" id="kontakt">
       <div class="wrap contact">
         <div>
@@ -119,7 +319,7 @@
             <dt>Instagram</dt><dd><a href="https://www.instagram.com/fika_barber/" target="_blank" rel="noopener">@fika_barber</a></dd>
           </dl>
           <p class="note"><b>Pouze na objednávku</b> – volné termíny najdete v rezervaci.</p>
-          <a class="btn btn-primary" href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener">Rezervovat termín</a>
+          <a class="btn btn-primary" href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener" data-track="booking" data-track-location="contact">Rezervovat termín</a>
         </div>
         <div class="map">
           <iframe title="Mapa – Fika Barber, Na Folimance 2119/7, Praha 2"
@@ -129,16 +329,16 @@
       </div>
     </section>
 
-    <!-- ZÁVĚREČNÁ VÝZVA -->
+    <!-- 9 ZÁVĚREČNÁ VÝZVA -->
     <section class="section final">
       <div class="wrap">
         <h2>Fika čeká.</h2>
-        <a class="btn btn-primary btn-ring" href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener">Rezervovat termín</a>
+        <a class="btn btn-primary btn-ring" href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener" data-track="booking" data-track-location="final">Rezervovat termín</a>
       </div>
     </section>
   </main>
 
-  <!-- PATIČKA -->
+  <!-- 10 PATIČKA -->
   <footer class="site-footer">
     <div class="wrap">
       <img src="assets/img/logo-white.webp" width="88" height="88" loading="lazy" alt="Logo Fika Barber">
@@ -149,8 +349,9 @@
         <p><a href="https://www.instagram.com/fika_barber/" target="_blank" rel="noopener">Instagram @fika_barber</a></p>
       </div>
       <ul>
-        <li><a href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener">Rezervovat termín</a></li>
-        <li><a href="#cenik">Ceník</a></li>
+        <li><a href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener" data-track="booking" data-track-location="footer">Rezervovat termín</a></li>
+        <li><a href="./#cenik">Ceník</a></li>
+        <li><a href="#vouchery">Vouchery</a></li>
         <li><a href="https://maps.google.com/?cid=13980598580351986683" target="_blank" rel="noopener">Recenze na Googlu</a></li>
       </ul>
       <div class="legal">
@@ -163,7 +364,7 @@
   <!-- STICKY LIŠTA REZERVACE -->
   <div class="sticky-cta" aria-hidden="true">
     <div class="inner">
-      <a class="btn btn-primary btn-ring" tabindex="-1" href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener">Rezervovat termín</a>
+      <a class="btn btn-primary btn-ring" tabindex="-1" href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener" data-track="booking" data-track-location="sticky">Rezervovat termín</a>
       <a class="btn btn-secondary btn-ring" tabindex="-1" href="#cenik">Ceník</a>
     </div>
   </div>
