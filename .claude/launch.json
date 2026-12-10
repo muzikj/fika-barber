@@ -1,0 +1,39 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "fika-static",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "muzikovi-new",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8790",
+        "--directory",
+        "C:/WorkDev/_webs/muzikovi.info-new/dist"
+      ],
+      "port": 8790
+    },
+    {
+      "name": "dobersko-compare",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8791",
+        "--directory",
+        "C:/Users/muzik/AppData/Local/Temp/claude/s/569875757721/scratchpad/site"
+      ],
+      "port": 8791
+    }
+  ]
+}
