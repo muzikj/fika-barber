@@ -24,25 +24,34 @@
 
   <!-- Google tag (gtag.js) -->
   <script>
-    /* Google Analytics: měří jen na fika-barber.cz. Na testu/lokálu se zapne přidáním ?ga=test
-       k adrese (platí do zavření karty) – návštěvy se pak posílají jako ladicí (DebugView). */
+    /* Google Analytics: měří jen na fika-barber.cz a jen se souhlasem z cookie lišty (site.js).
+       Na testu/lokálu se zapne přidáním ?ga=test k adrese (platí do zavření karty) –
+       návštěvy se pak posílají jako ladicí (DebugView). Souhlas je potřeba i tam. */
     (function () {
       var prod = /(^|\.)fika-barber\.cz$/.test(location.hostname);
-      var test = false;
+      var test = false, consent = null;
       try {
         if (/[?&]ga=test(&|$)/.test(location.search)) sessionStorage.setItem('fikaGaTest', '1');
         test = !prod && sessionStorage.getItem('fikaGaTest') === '1';
-      } catch (e) { }
-      window.FIKA_TRACKING = { enabled: prod || test, test: test };
+        consent = JSON.parse(localStorage.getItem('fikaConsent'));
+        if (!consent || consent.v !== 1 || !(Date.now() - consent.ts < 365 * 864e5)) consent = null;
+      } catch (e) { consent = null; }
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { dataLayer.push(arguments); };
-      if (!prod && !test) return;
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-6M0YTYN8HV';
-      document.head.appendChild(s);
-      gtag('js', new Date());
-      gtag('config', 'G-6M0YTYN8HV', test ? { debug_mode: true } : {});
+      window.FIKA_TRACKING = {
+        enabled: prod || test, test: test, consent: consent, gaLoaded: false,
+        loadGA: function () {
+          if (this.gaLoaded || !this.enabled) return;
+          this.gaLoaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-6M0YTYN8HV';
+          document.head.appendChild(s);
+          gtag('js', new Date());
+          gtag('config', 'G-6M0YTYN8HV', this.test ? { debug_mode: true } : {});
+        }
+      };
+      if (consent && consent.analytics) window.FIKA_TRACKING.loadGA();
     })();
   </script>
 
@@ -377,6 +386,7 @@
       </ul>
       <div class="legal">
         <span>© 2026 Fika Barber</span>
+        <button type="button" class="link-btn" data-cookie-settings>Nastavení cookies</button>
         <span>IČO 74777556</span>
       </div>
     </div>

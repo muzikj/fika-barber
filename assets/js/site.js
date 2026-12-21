@@ -21,12 +21,13 @@
     });
   }
 
-  /* Měření běží jen na fika-barber.cz (nastavuje skript Google Analytics v <head>);
-     ?ga=test ho zapne na testu jen pro GA v ladicím režimu. */
-  var TRACK = window.FIKA_TRACKING || { enabled: false, test: false };
+  /* Měření běží jen na fika-barber.cz a jen se souhlasem z cookie lišty (prostředí a souhlas
+     načítá skript Google Analytics v <head>); ?ga=test ho zapne na testu jen pro GA v ladicím režimu. */
+  var TRACK = window.FIKA_TRACKING || { enabled: false, test: false, consent: null, loadGA: function () { } };
 
-  /* ---------- Meta pixel (jen s vyplněným ID a jen na produkci) ---------- */
-  if (CONFIG.metaPixelId && TRACK.enabled && !TRACK.test) {
+  /* ---------- Meta pixel (jen s vyplněným ID, na produkci a se souhlasem s marketingem) ---------- */
+  function loadPixel() {
+    if (!CONFIG.metaPixelId || !TRACK.enabled || TRACK.test || window.fbq) return;
     !function (f, b, e, v, n, t, s) {
       if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
       if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
@@ -36,8 +37,115 @@
     window.fbq('track', 'PageView');
   }
 
-  function gaEvent(name, params) { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); }
+  function gaEvent(name, params) { if (TRACK.gaLoaded) window.gtag('event', name, params || {}); }
   function fbEvent(type, name, params) { if (typeof window.fbq === 'function') window.fbq(type, name, params || {}); }
+
+  /* ---------- Cookie lišta (souhlas s analytickými a marketingovými cookies) ----------
+     Volba se ukládá do localStorage "fikaConsent" na 12 měsíců; změnit jde odkazem v patičce. */
+  var EN = (document.documentElement.lang || '').indexOf('en') === 0;
+  var T = EN ? {
+    label: 'Cookie consent', title: 'Cookies',
+    text: 'This site uses essential cookies to work. Analytics (Google Analytics) and marketing (Meta Pixel) cookies are used only with consent – they show how the site is used and measure ads on Facebook and Instagram. The choice can be changed anytime via “Cookie settings” in the footer.',
+    accept: 'Accept all', reject: 'Reject all', settings: 'Settings', save: 'Save choices',
+    nec: 'Essential', necD: 'Stores the cookie choice. Always on.',
+    ana: 'Analytics', anaD: 'Google Analytics: site traffic and booking clicks. Data is processed by Google.',
+    mkt: 'Marketing', mktD: 'Meta Pixel: measuring and targeting ads on Facebook and Instagram. Data is processed by Meta.'
+  } : {
+    label: 'Souhlas s cookies', title: 'Cookies',
+    text: 'Web používá nezbytné cookies pro svůj chod. Analytické (Google Analytics) a marketingové (Meta pixel) cookies se použijí jen se souhlasem – ukazují, jak se web používá, a měří reklamu na Facebooku a Instagramu. Volbu jde kdykoli změnit odkazem „Nastavení cookies“ v patičce.',
+    accept: 'Přijmout vše', reject: 'Odmítnout vše', settings: 'Nastavení', save: 'Uložit výběr',
+    nec: 'Nezbytné', necD: 'Uložení volby cookies. Vždy zapnuté.',
+    ana: 'Analytické', anaD: 'Google Analytics: návštěvnost webu a kliky na rezervaci. Data zpracovává Google.',
+    mkt: 'Marketingové', mktD: 'Meta pixel: měření a cílení reklam na Facebooku a Instagramu. Data zpracovává Meta.'
+  };
+
+  function applyConsent(c) {
+    if (c && c.analytics) TRACK.loadGA();
+    if (c && c.marketing) loadPixel();
+  }
+
+  function clearTrackingCookies() {
+    var host = location.hostname, domains = ['', host, '.' + host, '.' + host.split('.').slice(-2).join('.')];
+    document.cookie.split(';').forEach(function (kv) {
+      var name = kv.split('=')[0].trim();
+      if (!/^(_ga|_gid|_gat|_fbp|_fbc)/.test(name)) return;
+      domains.forEach(function (d) {
+        document.cookie = name + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
+      });
+    });
+  }
+
+  function saveConsent(analytics, marketing) {
+    var prev = TRACK.consent;
+    var c = { v: 1, ts: Date.now(), analytics: !!analytics, marketing: !!marketing };
+    try { localStorage.setItem('fikaConsent', JSON.stringify(c)); } catch (e) { }
+    TRACK.consent = c;
+    closeBanner();
+    var revoked = prev && ((prev.analytics && !c.analytics) || (prev.marketing && !c.marketing));
+    if (revoked && (TRACK.gaLoaded || window.fbq)) {
+      // odvolaný souhlas: smazat cookies měření a načíst stránku znovu bez skriptů měření
+      clearTrackingCookies();
+      location.reload();
+      return;
+    }
+    if (revoked) clearTrackingCookies();
+    applyConsent(c);
+  }
+
+  var banner = null;
+  function closeBanner() {
+    if (!banner) return;
+    banner.remove();
+    banner = null;
+    document.body.classList.remove('has-cookie-banner');
+  }
+
+  function openBanner(showSettings) {
+    closeBanner();
+    var c = TRACK.consent || { analytics: false, marketing: false };
+    banner = document.createElement('section');
+    banner.className = 'cookie-banner';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', T.label);
+    banner.innerHTML =
+      '<div class="inner">' +
+        '<div class="cookie-text"><h2>' + T.title + '</h2><p>' + T.text + '</p></div>' +
+        '<div class="cookie-options"' + (showSettings ? '' : ' hidden') + '>' +
+          '<label><input type="checkbox" checked disabled> <span><b>' + T.nec + '</b>' + T.necD + '</span></label>' +
+          '<label><input type="checkbox" name="analytics"' + (c.analytics ? ' checked' : '') + '> <span><b>' + T.ana + '</b>' + T.anaD + '</span></label>' +
+          '<label><input type="checkbox" name="marketing"' + (c.marketing ? ' checked' : '') + '> <span><b>' + T.mkt + '</b>' + T.mktD + '</span></label>' +
+        '</div>' +
+        '<div class="cookie-actions">' +
+          '<button type="button" class="btn cookie-btn" data-c="accept">' + T.accept + '</button>' +
+          '<button type="button" class="btn cookie-btn" data-c="reject">' + T.reject + '</button>' +
+          '<button type="button" class="btn cookie-btn cookie-btn-alt" data-c="' + (showSettings ? 'save' : 'settings') + '">' + (showSettings ? T.save : T.settings) + '</button>' +
+        '</div>' +
+      '</div>';
+    banner.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-c]');
+      if (!b) return;
+      var act = b.getAttribute('data-c');
+      if (act === 'accept') saveConsent(true, true);
+      else if (act === 'reject') saveConsent(false, false);
+      else if (act === 'settings') {
+        banner.querySelector('.cookie-options').hidden = false;
+        b.setAttribute('data-c', 'save');
+        b.textContent = T.save;
+        banner.querySelector('input[name="analytics"]').focus();
+      } else if (act === 'save') {
+        saveConsent(banner.querySelector('input[name="analytics"]').checked, banner.querySelector('input[name="marketing"]').checked);
+      }
+    });
+    document.body.appendChild(banner);
+    document.body.classList.add('has-cookie-banner');
+  }
+
+  document.querySelectorAll('[data-cookie-settings]').forEach(function (b) {
+    b.addEventListener('click', function () { openBanner(true); if (banner) banner.querySelector('h2').scrollIntoView({ block: 'nearest' }); });
+  });
+
+  if (TRACK.consent) applyConsent(TRACK.consent);
+  else openBanner(false);
 
   /* ---------- Měření kliků: data-track="booking" | "voucher" ---------- */
   document.addEventListener('click', function (e) {
