@@ -24,6 +24,15 @@
   /* Měření běží jen na fika-barber.cz a jen se souhlasem z cookie lišty (prostředí a souhlas
      načítá skript Google Analytics v <head>); ?ga=test ho zapne na testu jen pro GA v ladicím režimu. */
   var TRACK = window.FIKA_TRACKING || { enabled: false, test: false, consent: null, loadGA: function () { } };
+  // starší stránka z cache bez načtení souhlasu v <head>: přečíst souhlas zde
+  if (!('consent' in TRACK)) {
+    try {
+      var cm = document.cookie.match(/(?:^|; )fika_consent=([^;]*)/);
+      var cv = JSON.parse(cm ? decodeURIComponent(cm[1]) : localStorage.getItem('fikaConsent'));
+      TRACK.consent = cv && cv.v === 1 && Date.now() - cv.ts < 365 * 864e5 ? cv : null;
+    } catch (e) { TRACK.consent = null; }
+  }
+  if (typeof TRACK.loadGA !== 'function') TRACK.loadGA = function () { };
 
   /* ---------- Meta pixel (jen s vyplněným ID, na produkci a se souhlasem s marketingem) ---------- */
   function loadPixel() {
@@ -41,7 +50,7 @@
   function fbEvent(type, name, params) { if (typeof window.fbq === 'function') window.fbq(type, name, params || {}); }
 
   /* ---------- Cookie lišta (souhlas s analytickými a marketingovými cookies) ----------
-     Volba se ukládá do localStorage "fikaConsent" na 12 měsíců; změnit jde odkazem v patičce. */
+     Volba se ukládá do cookie "fika_consent" (a localStorage) na 12 měsíců; změnit jde odkazem v patičce. */
   var EN = (document.documentElement.lang || '').indexOf('en') === 0;
   var T = EN ? {
     label: 'Cookie consent', title: 'Cookies',
@@ -78,6 +87,8 @@
   function saveConsent(analytics, marketing) {
     var prev = TRACK.consent;
     var c = { v: 1, ts: Date.now(), analytics: !!analytics, marketing: !!marketing };
+    // uložit do cookie (sdílí se mezi všemi stránkami webu) i do localStorage jako zálohu
+    document.cookie = 'fika_consent=' + encodeURIComponent(JSON.stringify(c)) + '; Max-Age=31536000; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
     try { localStorage.setItem('fikaConsent', JSON.stringify(c)); } catch (e) { }
     TRACK.consent = c;
     closeBanner();
@@ -204,7 +215,10 @@
   var bar = document.querySelector('.sticky-cta');
   if (bar) {
     var shown = false;
-    var setPad = function () { document.body.style.setProperty('--sticky-h', bar.offsetHeight + 'px'); };
+    // výška lišty se měří až v dalším snímku, aby čtení rozměrů nevynutilo přepočet rozvržení
+    var setPad = function () {
+      requestAnimationFrame(function () { document.body.style.setProperty('--sticky-h', bar.offsetHeight + 'px'); });
+    };
     var onScroll = function () {
       if (!shown && window.scrollY > CONFIG.stickyAfter) {
         shown = true; // po vysunutí zůstává viditelná
@@ -218,6 +232,6 @@
     setPad();
     window.addEventListener('resize', setPad);
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    requestAnimationFrame(onScroll);
   }
 })();

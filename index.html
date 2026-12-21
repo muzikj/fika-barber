@@ -33,7 +33,8 @@
       try {
         if (/[?&]ga=test(&|$)/.test(location.search)) sessionStorage.setItem('fikaGaTest', '1');
         test = !prod && sessionStorage.getItem('fikaGaTest') === '1';
-        consent = JSON.parse(localStorage.getItem('fikaConsent'));
+        var m = document.cookie.match(/(?:^|; )fika_consent=([^;]*)/);
+        consent = JSON.parse(m ? decodeURIComponent(m[1]) : localStorage.getItem('fikaConsent'));
         if (!consent || consent.v !== 1 || !(Date.now() - consent.ts < 365 * 864e5)) consent = null;
       } catch (e) { consent = null; }
       window.dataLayer = window.dataLayer || [];
@@ -57,9 +58,11 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="preload" as="image" href="assets/video/hero-9x16.jpg" media="(max-width: 767px)">
-  <link rel="preload" as="image" href="assets/video/hero-16x9.jpg" media="(min-width: 768px)">
+  <!-- písma se načítají bez blokování vykreslení (do načtení se použije systémové písmo) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="preload" as="image" href="assets/video/hero-9x16.webp" media="(max-width: 767px)">
+  <link rel="preload" as="image" href="assets/video/hero-16x9.webp" media="(min-width: 768px)">
   <link rel="stylesheet" href="assets/css/site.css">
 
   <script type="application/ld+json">
@@ -124,12 +127,12 @@
     <!-- HERO S VIDEEM -->
     <section class="hero" aria-label="Úvod">
       <picture class="hero-media">
-        <source media="(max-width: 767px)" srcset="assets/video/hero-9x16.jpg">
-        <img src="assets/video/hero-16x9.jpg" alt="Terka stříhá klienta v barber shopu Fika" fetchpriority="high">
+        <source media="(max-width: 767px)" srcset="assets/video/hero-9x16.webp">
+        <img src="assets/video/hero-16x9.webp" alt="Terka stříhá klienta v barber shopu Fika" fetchpriority="high">
       </picture>
       <video class="hero-video" data-hero-video autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"
-        data-src-desktop="assets/video/hero-16x9.mp4" data-poster-desktop="assets/video/hero-16x9.jpg"
-        data-src-mobile="assets/video/hero-9x16.mp4" data-poster-mobile="assets/video/hero-9x16.jpg"></video>
+        data-src-desktop="assets/video/hero-16x9.mp4" data-poster-desktop="assets/video/hero-16x9.webp"
+        data-src-mobile="assets/video/hero-9x16.mp4" data-poster-mobile="assets/video/hero-9x16.webp"></video>
       <div class="hero-panel">
         <p class="loc">Na Folimance 7 · Praha 2 – Vinohrady</p>
         <h1>Čas na fiku.</h1>

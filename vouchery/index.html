@@ -29,7 +29,8 @@
       try {
         if (/[?&]ga=test(&|$)/.test(location.search)) sessionStorage.setItem('fikaGaTest', '1');
         test = !prod && sessionStorage.getItem('fikaGaTest') === '1';
-        consent = JSON.parse(localStorage.getItem('fikaConsent'));
+        var m = document.cookie.match(/(?:^|; )fika_consent=([^;]*)/);
+        consent = JSON.parse(m ? decodeURIComponent(m[1]) : localStorage.getItem('fikaConsent'));
         if (!consent || consent.v !== 1 || !(Date.now() - consent.ts < 365 * 864e5)) consent = null;
       } catch (e) { consent = null; }
       window.dataLayer = window.dataLayer || [];
@@ -53,7 +54,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+  <!-- písma se načítají bez blokování vykreslení (do načtení se použije systémové písmo) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="../assets/css/site.css">
 </head>
 
