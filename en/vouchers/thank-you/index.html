@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thank you for your voucher purchase – Fika Barber</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../../favicon.ico">
+  <!-- Stripe redirects here after payment (Payment link → After payment → Redirect).
+       Sends "purchase" to GA4 and "Purchase" to Meta pixel. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6M0YTYN8HV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-6M0YTYN8HV');
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+</head>
+
+<body data-voucher-purchase>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="../../../en/" aria-label="Fika Barber – home">
+        <img src="../../../assets/img/logo-white.webp" width="60" height="60" alt="Fika Barber logo">
+        <span>Fika Barber</span>
+      </a>
+    </div>
+  </header>
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <p class="eyebrow">Gift voucher</p>
+        <h1>Thank you.</h1>
+        <p class="lead">The payment went through. The voucher is valid for 6 months and is redeemed when booking an appointment.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="../../../en/">Back to home</a>
+          <a class="btn btn-secondary" href="https://fika-barber.snippet.myfox.cz/" target="_blank" rel="noopener" data-track="booking" data-track-location="thank-you">Book an appointment</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../../../assets/js/site.js" defer></script>
+</body>
+
+</html>
