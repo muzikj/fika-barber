@@ -1,6 +1,0 @@
-User-agent: *
-Disallow: /vouchery/dekujeme/
-Disallow: /en/vouchers/thank-you/
-Disallow: /vouchers_test.html
-
-Sitemap: https://fika-barber.cz/sitemap.xml
