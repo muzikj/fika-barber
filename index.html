@@ -23,12 +23,27 @@
   <meta property="og:image" content="https://fika-barber.cz/assets/img/og.jpg">
 
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6M0YTYN8HV"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-6M0YTYN8HV');
+    /* Google Analytics: měří jen na fika-barber.cz. Na testu/lokálu se zapne přidáním ?ga=test
+       k adrese (platí do zavření karty) – návštěvy se pak posílají jako ladicí (DebugView). */
+    (function () {
+      var prod = /(^|\.)fika-barber\.cz$/.test(location.hostname);
+      var test = false;
+      try {
+        if (/[?&]ga=test(&|$)/.test(location.search)) sessionStorage.setItem('fikaGaTest', '1');
+        test = !prod && sessionStorage.getItem('fikaGaTest') === '1';
+      } catch (e) { }
+      window.FIKA_TRACKING = { enabled: prod || test, test: test };
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      if (!prod && !test) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-6M0YTYN8HV';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', 'G-6M0YTYN8HV', test ? { debug_mode: true } : {});
+    })();
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -294,7 +309,7 @@
           <img src="assets/img/voucher.webp" width="600" height="600" loading="lazy" decoding="async" alt="Šálek kávy v barber shopu Fika">
           <div>
             <p class="eyebrow">Dárkový voucher</p>
-            <h2>Darujte fiku</h2>
+            <h2>Fika jako dárek</h2>
             <p>Dárkový voucher na chvíli pro sebe. Platnost 6 měsíců, uplatňuje se při rezervaci termínu.</p>
             <ul class="chips">
               <li><a href="vouchery/#strih">Střih</a></li>

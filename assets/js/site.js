@@ -21,8 +21,12 @@
     });
   }
 
-  /* ---------- Meta pixel (načte se jen s vyplněným ID) ---------- */
-  if (CONFIG.metaPixelId) {
+  /* Měření běží jen na fika-barber.cz (nastavuje skript Google Analytics v <head>);
+     ?ga=test ho zapne na testu jen pro GA v ladicím režimu. */
+  var TRACK = window.FIKA_TRACKING || { enabled: false, test: false };
+
+  /* ---------- Meta pixel (jen s vyplněným ID a jen na produkci) ---------- */
+  if (CONFIG.metaPixelId && TRACK.enabled && !TRACK.test) {
     !function (f, b, e, v, n, t, s) {
       if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
       if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
