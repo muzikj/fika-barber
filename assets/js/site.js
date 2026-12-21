@@ -5,7 +5,7 @@
   /* ===== NASTAVENÍ =====
      metaPixelId: ID Meta (Facebook) pixelu z Meta Business Suite. Prázdné = pixel se nenačte. */
   var CONFIG = {
-    metaPixelId: '',
+    metaPixelId: '268373826887819',
     stickyAfter: 500 // px scrollu, po kterých se vysune spodní lišta
   };
 
